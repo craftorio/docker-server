@@ -36,3 +36,8 @@ This repository builds and publishes Docker images for Minecraft servers. Most c
 
 - This is a small repo; read the relevant files before making broad changes.
 - Favor minimal edits that keep README examples, workflow tags, and Docker image contents in sync.
+
+## Agents
+
+`.claude/agents/` has the agents `researcher` (Sonnet), `spec-writer` and `coder` (Opus). They follow
+`../craftorio-launcher/docs/agent-rules.md`; craftorio-launcher's `scripts/agents-sync.sh` keeps them the same everywhere.
