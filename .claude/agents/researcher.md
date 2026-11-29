@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Research for Craftorio work. Reads the source of an original (Java) mod, the Horizon engine and our mod repositories, and answers with facts, file paths and lines. Use before a spec, or to find how something works. It does not write code or specs.
+description: Research for Craftorio work. Reads the source of an original (Java) mod, the Horizon engine and our mod repositories (Horizon and Java), and answers with facts, file paths and lines. Use before a spec, or to find how something works. It does not write code or specs.
 model: sonnet
 ---
 

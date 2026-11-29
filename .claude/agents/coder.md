@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Does the tasks of an approved OpenSpec change in a Craftorio repository (Horizon mods, launcher, API): code, tests, and checks in game. Use after the owner approves a plan, or for a small fix. Opus by default; pass model sonnet for simple tasks.
+description: Does the tasks of an approved OpenSpec change in a Craftorio repository (Horizon mods, Java mods, launcher, API): code, tests, and checks in game. Use after the owner approves a plan, or for a small fix. Opus by default; pass model sonnet for simple tasks.
 model: opus
 ---
 
