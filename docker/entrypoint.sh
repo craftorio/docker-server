@@ -255,16 +255,14 @@ server_start() {
     write_screen_pid || echo "WARNING: screen session not found immediately after start"
 }
 
-follow_server_logs() {
-    tail -F logs/latest.log logs/console.log 2>/dev/null &
-    echo $!
-}
-
 server_supervise() {
     local tail_pid
 
     while true; do
-        tail_pid=$(follow_server_logs)
+        # Do not wrap this in $(...): the background tail would inherit the
+        # substitution's stdout and the substitution would never return.
+        tail -F logs/latest.log logs/console.log 2>/dev/null &
+        tail_pid=$!
 
         while is_running; do
             sleep 5
