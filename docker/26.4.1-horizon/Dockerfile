@@ -13,6 +13,11 @@ FROM rust:1-slim-bookworm AS build
 WORKDIR /src
 COPY 26.4.1-horizon/horizon-src/ .
 ARG HORIZON_GAME_BUILD_ID
+# Linux ARM64: the game's code is past the 128 MB reach of a direct call, and GNU ld (bookworm) stops with
+# "relocation truncated to fit: R_AARCH64_CALL26". lld places the thunks. The flags take the place of the
+# checkout's build.rustflags, so -Zthreads=8 is said again. The variable is read only for an ARM64 target.
+RUN apt-get update && apt-get install -y --no-install-recommends lld && rm -rf /var/lib/apt/lists/*
+ENV CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-Zthreads=8 -C link-arg=-fuse-ld=lld"
 # The server build of the game (no sound, no controllers: neither ALSA nor udev, and no SDL3, so no cmake) as
 # horizon-engine, and beside it the Rust standard library WebAssembly mods link against: without it the game refuses
 # every wasm mod (the mod tool builds it with the toolchain it pins, through rustup).
