@@ -1,20 +1,21 @@
-# Horizon: Minecraft 26.3 rewritten in Rust (no Java, no ultra-core agent). Build context: ./docker, with the
-# sources of craftorio/horizon at the commit in HORIZON_COMMIT checked out into 26.3-horizon/horizon-src
-# (the workflow and build.sh do it). Based on packaging/server/Dockerfile of that repository.
+# Horizon: Minecraft 26.4.1 rewritten in Rust (no Java, no ultra-core agent). Build context: ./docker, with the
+# sources of craftorio/horizon at the commit in HORIZON_COMMIT checked out into 26.4.1-horizon/horizon-src
+# (the workflow and build.sh do it). Based on packaging/server/Dockerfile of that repository. The commit's
+# research-lock.json must pin Minecraft 26.4.1: horizon-server looks for the prepared files of its own version.
 #
 # The image holds none of Minecraft's files: mount the prepared resources (horizon/resources of the client
-# bundle) read-only on /opt/horizon/.local/horizon-client/26.3. The server folder is the /opt/craftorio volume;
+# bundle) read-only on /opt/horizon/.local/horizon-client/26.4.1. The server folder is the /opt/craftorio volume;
 # the first start writes server.toml there from HORIZON_* (WORLD, SEED, PORT, WHITELIST, PLAYERS, OP), later
 # starts use the file. Players log in through Craftorio's accounts: HORIZON_API_DISCOVERY. Mods: <id>.hmod in
 # horizon-mods/ of the server folder, turned on by `mod.<id>:true` lines in horizon-mods.txt there; clients must
 # have exactly the same mods (craftorio-launcher ships them, apps/horizon-mods).
 FROM rust:1-slim-bookworm AS build
 WORKDIR /src
-COPY 26.3-horizon/horizon-src/ .
+COPY 26.4.1-horizon/horizon-src/ .
 ARG HORIZON_GAME_BUILD_ID
-# The server build of the game (no sound, no controllers: neither ALSA nor udev) as horizon-engine, and beside it
-# the Rust standard library WebAssembly mods link against: without it the game refuses every wasm mod (the mod tool
-# builds it with the toolchain it pins, through rustup).
+# The server build of the game (no sound, no controllers: neither ALSA nor udev, and no SDL3, so no cmake) as
+# horizon-engine, and beside it the Rust standard library WebAssembly mods link against: without it the game refuses
+# every wasm mod (the mod tool builds it with the toolchain it pins, through rustup).
 RUN cargo build --release --locked -p horizon-game --no-default-features --bin horizon-client \
     && cargo build --release --locked -p horizon-server --bin horizon-server \
     && cargo build --release --locked -p cargo-horizon-mod \
